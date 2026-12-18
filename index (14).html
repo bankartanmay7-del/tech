@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoltKart – Electronics Store</title>
+<meta name="description" content="Mobiles, laptops, audio, wearables and accessories at great prices. Secure checkout with Razorpay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10213a;--paper:#f6f7fa;--card:#fff;--line:#dfe3ec;--blue:#2b59ff;--orange:#ff6a13;--mute:#5d6a80;--ok:#14803c}
+*{box-sizing:border-box;margin:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1}
+button{font:inherit;cursor:pointer;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 20px;max-width:1180px;margin:0 auto}
+.logo{font-size:1.5rem;font-weight:800;letter-spacing:-.5px;text-decoration:none}
+.logo b{color:var(--orange)}
+.search{flex:1;min-width:0}
+.search input{width:100%;padding:10px 14px;border-radius:8px;border:0;font:inherit}
+.hbtn{background:transparent;color:#fff;padding:8px 12px;border-radius:8px;border:1px solid #ffffff44;white-space:nowrap}
+.hbtn:hover{background:#ffffff1a}
+.count{background:var(--orange);border-radius:99px;padding:0 8px;margin-left:4px;font-weight:700}
+.hero{background:var(--ink);color:#fff;padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;letter-spacing:-1.5px}
+.hero p{margin:16px 0 24px;color:#c5cfe3;max-width:46ch}
+.btn{background:var(--orange);color:#fff;padding:12px 22px;border-radius:8px;font-weight:700}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:var(--blue)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.deal{background:#1b3358;border-radius:14px;padding:28px;text-align:center;border:1px dashed #5f7db3}
+.deal .big{font-size:5rem}
+.deal s{color:#8ea3c9}
+.strip{background:#fff;border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;gap:28px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;font-size:.92rem;color:var(--mute)}
+section{padding:40px 0}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 24px}
+.cat{background:#fff;border:1px solid var(--line);padding:9px 16px;border-radius:99px;font-weight:500}
+.cat.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.p img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.p .in{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.p small{color:var(--mute)}
+.p h3{font-size:1.05rem;font-weight:600}
+.price{font-weight:700;font-size:1.2rem}
+.price s{font-weight:400;color:var(--mute);font-size:.9rem;margin-left:6px}
+.off{color:var(--ok);font-size:.85rem;font-weight:700}
+.p .btn{margin-top:auto;width:100%}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+footer{background:var(--ink);color:#c5cfe3;padding:32px 0;font-size:.92rem}
+.shade{position:fixed;inset:0;background:#0b1424aa;z-index:30;display:none}
+.shade.show{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.dh,.df{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.df{border:0;border-top:1px solid var(--line);flex-direction:column;align-items:stretch;gap:8px}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.it{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:48px;object-fit:cover;border-radius:4px}
+.it div{flex:1;font-size:.92rem}
+.qty{display:flex;align-items:center;gap:8px;margin-top:4px}
+.qty button{width:26px;height:26px;border-radius:6px;background:var(--paper);border:1px solid var(--line)}
+.row{display:flex;justify-content:space-between}
+.tot{font-weight:700;font-size:1.1rem}
+.f input,.f textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:6px}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.box{background:#fff;border-radius:12px;padding:26px;width:min(400px,100%);position:relative}
+.box h2{margin-bottom:6px}
+.box p{color:var(--mute);margin-bottom:14px;font-size:.95rem}
+.box input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:10px}
+.box .btn{width:100%}
+.x{position:absolute;top:10px;right:14px;background:none;font-size:1.5rem}
+.msg{font-size:.88rem;margin-top:8px;min-height:1.2em}
+.err{color:#c62828}.good{color:var(--ok)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;z-index:60;display:none}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.deal{display:none}.bar{flex-wrap:wrap}.search{order:3;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#" id="logo">Volt<b>Kart</b></a>
+    <div class="search"><input id="q" type="search" placeholder="Search phones, laptops, earbuds…" aria-label="Search products"></div>
+    <button class="hbtn" id="accBtn">Login</button>
+    <button class="hbtn" id="cartBtn" aria-label="Open cart">Cart<span class="count" id="cnt">0</span></button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Real gadgets.<br>Honest prices.</h1>
+      <p>Phones, laptops, audio and wearables with free delivery above ₹999 and secure online payment.</p>
+      <button class="btn" id="shopNow">Shop now</button>
+    </div>
+    <div class="deal">
+      <div class="big">🎧</div>
+      <h3>Wireless Earbuds Pro</h3>
+      <p><s>₹3,999</s> &nbsp; <b>₹1,999</b></p>
+    </div>
+  </div>
+</div>
+
+<div class="strip"><div class="wrap">
+  <span>Free delivery above ₹999</span><span>Secure payment by Razorpay</span><span>UPI, cards, netbanking, wallets</span><span>7-day replacement for defects</span>
+</div></div>
+
+<section id="shop"><div class="wrap">
+  <h2>Shop by category</h2>
+  <div class="cats" id="cats"></div>
+  <div class="tools"><span id="resCount" style="color:var(--mute)"></span>
+    <select id="sort" aria-label="Sort products"><option value="">Sort: Featured</option><option value="lh">Price: low to high</option><option value="hl">Price: high to low</option><option value="off">Biggest discount</option></select>
+  </div>
+  <div class="grid" id="grid" style="margin-top:16px"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <b style="color:#fff">VoltKart</b> — your store address, phone and email go here.<br>
+  <span style="display:inline-block;margin-top:8px">Add your Privacy Policy, Terms, Refund Policy and Shipping Policy pages here. Razorpay asks for these before going live.</span>
+</div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="dh"><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close cart" style="position:static">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df">
+    <div class="f" id="addr">
+      <input id="cName" placeholder="Full name" autocomplete="name">
+      <input id="cPhone" placeholder="Mobile number (10 digits)" inputmode="numeric" maxlength="10" autocomplete="tel">
+      <textarea id="cAddr" rows="2" placeholder="Delivery address with pincode" autocomplete="street-address"></textarea>
+    </div>
+    <div class="row"><span>Subtotal</span><span id="sub"></span></div>
+    <div class="row"><span>Delivery</span><span id="ship"></span></div>
+    <div class="row tot"><span>Total</span><span id="tot"></span></div>
+    <button class="btn alt" id="payBtn">Pay securely</button>
+    <div class="msg err" id="cartMsg"></div>
+  </div>
+</aside>
+
+<div class="modal" id="otpModal"><div class="shade show" style="z-index:0" id="otpShade"></div>
+  <div class="box" style="z-index:1">
+    <button class="x" id="otpClose" aria-label="Close">×</button>
+    <div id="s1"><h2>Verify your email</h2><p>We will send a 6-digit code to confirm it is you.</p>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+      <button class="btn alt" id="sendOtp">Send code</button></div>
+    <div id="s2" style="display:none"><h2>Enter the code</h2><p id="sentTo"></p>
+      <input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code">
+      <button class="btn alt" id="verifyOtp">Verify</button>
+      <button class="btn line" id="backOtp" style="margin-top:8px">Use a different email</button></div>
+    <div class="msg" id="otpMsg"></div>
+  </div>
+</div>
+
+<div class="modal" id="doneModal"><div class="shade show" style="z-index:0"></div>
+  <div class="box" style="z-index:1;text-align:center"><div style="font-size:3rem">✅</div><h2>Order placed</h2>
+    <p>Payment ID: <b id="payId"></b><br>We will email your order details shortly.</p>
+    <button class="btn" id="doneBtn">Continue shopping</button></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+/* ============ CONFIG: edit only this block ============ */
+const CONFIG = {
+  STORE_NAME: "VoltKart",
+  // Razorpay KEY ID only (starts with rzp_test_ or rzp_live_). NEVER put the Key Secret in this file.
+  RAZORPAY_KEY_ID: "",
+  // Free email OTP via EmailJS (emailjs.com, free plan = 200 emails/month). Leave blank for demo mode.
+  EMAILJS: { SERVICE_ID: "", TEMPLATE_ID: "", PUBLIC_KEY: "" },
+  FREE_DELIVERY_ABOVE: 999,
+  DELIVERY_CHARGE: 49
+};
+
+/* ============ PRODUCTS: edit freely. Add  img:"images/phone1.jpg"  to use your own photo ============ */
+const CATEGORIES = ["Mobiles","Laptops","Audio","Wearables","Accessories"];
+const THEME = {Mobiles:["#2b59ff","#8fb0ff"],Laptops:["#10213a","#4a6a9c"],Audio:["#ff6a13","#ffc08a"],Wearables:["#14803c","#8fdcab"],Accessories:["#6b3fd4","#c1a8f5"]};
+const PRODUCTS = [
+ {id:1,cat:"Mobiles",name:"Nova X5 5G (8GB/128GB)",price:14999,mrp:18999,e:"📱"},
+ {id:2,cat:"Mobiles",name:"Pixel-Lite Z 5G (6GB/128GB)",price:11499,mrp:13999,e:"📱"},
+ {id:3,cat:"Mobiles",name:"Orbit Pro Max (12GB/256GB)",price:27999,mrp:34999,e:"📲"},
+ {id:4,cat:"Laptops",name:"AeroBook 14 (i5, 16GB, 512GB SSD)",price:46990,mrp:58990,e:"💻"},
+ {id:5,cat:"Laptops",name:"StudyBook 15 (Ryzen 5, 8GB, 512GB)",price:34990,mrp:42990,e:"💻"},
+ {id:6,cat:"Laptops",name:"Gamer Edge 16 (RTX, 16GB, 1TB)",price:74990,mrp:89990,e:"🖥️"},
+ {id:7,cat:"Audio",name:"Wireless Earbuds Pro",price:1999,mrp:3999,e:"🎧"},
+ {id:8,cat:"Audio",name:"Bass Boom Bluetooth Speaker",price:1499,mrp:2999,e:"🔊"},
+ {id:9,cat:"Audio",name:"Over-Ear ANC Headphones",price:3999,mrp:6999,e:"🎧"},
+ {id:10,cat:"Wearables",name:"FitBand 7 Smartwatch",price:2499,mrp:4999,e:"⌚"},
+ {id:11,cat:"Wearables",name:"Pulse AMOLED Watch Ultra",price:5999,mrp:9999,e:"⌚"},
+ {id:12,cat:"Accessories",name:"20000mAh Power Bank 22.5W",price:1299,mrp:2199,e:"🔋"},
+ {id:13,cat:"Accessories",name:"65W GaN Fast Charger",price:1199,mrp:1999,e:"🔌"},
+ {id:14,cat:"Accessories",name:"Braided USB-C Cable (1.5m)",price:299,mrp:599,e:"🔗"},
+ {id:15,cat:"Accessories",name:"Wireless Mouse & Keyboard Combo",price:899,mrp:1599,e:"⌨️"}
+];
+/* ================================================================= */
+
+const $ = id => document.getElementById(id);
+const inr = n => "₹" + n.toLocaleString("en-IN");
+const store = {
+  get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let cart = store.get("vk_cart",{}), user = store.get("vk_user",null), cat = "All", afterLogin = null;
+
+function img(p){
+  if(p.img) return p.img;
+  const [a,b] = THEME[p.cat];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><text x="200" y="190" font-size="120" text-anchor="middle">${p.e}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+function toast(t){const el=$("toast");el.textContent=t;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",2200)}
+
+/* ----- catalogue ----- */
+function renderCats(){
+  $("cats").innerHTML = ["All",...CATEGORIES].map(c=>`<button class="cat ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
+function renderGrid(){
+  const q = $("q").value.trim().toLowerCase(), s = $("sort").value;
+  let list = PRODUCTS.filter(p => (cat==="All"||p.cat===cat) && (p.name+" "+p.cat).toLowerCase().includes(q));
+  const off = p => (p.mrp-p.price)/p.mrp;
+  if(s==="lh") list.sort((a,b)=>a.price-b.price);
+  if(s==="hl") list.sort((a,b)=>b.price-a.price);
+  if(s==="off") list.sort((a,b)=>off(b)-off(a));
+  $("resCount").textContent = list.length + " product" + (list.length===1?"":"s");
+  $("grid").innerHTML = list.length ? list.map(p=>`
+    <article class="p"><img src="${img(p)}" alt="${p.name}" loading="lazy">
+      <div class="in"><small>${p.cat}</small><h3>${p.name}</h3>
+      <div class="price">${inr(p.price)}<s>${inr(p.mrp)}</s></div>
+      <div class="off">${Math.round(off(p)*100)}% off</div>
+      <button class="btn" data-add="${p.id}">Add to cart</button></div></article>`).join("")
+    : `<div class="empty" style="grid-column:1/-1">No products match your search. Try another word or pick All.</div>`;
+}
+
+/* ----- cart ----- */
+function totals(){
+  const sub = Object.entries(cart).reduce((s,[id,q])=>s+PRODUCTS.find(p=>p.id==id).price*q,0);
+  const ship = sub===0||sub>=CONFIG.FREE_DELIVERY_ABOVE ? 0 : CONFIG.DELIVERY_CHARGE;
+  return {sub,ship,total:sub+ship};
+}
+function renderCart(){
+  store.set("vk_cart",cart);
+  const ids = Object.keys(cart), n = Object.values(cart).reduce((a,b)=>a+b,0);
+  $("cnt").textContent = n;
+  $("items").innerHTML = ids.length ? ids.map(id=>{const p=PRODUCTS.find(x=>x.id==id);return `
+    <div class="it"><img src="${img(p)}" alt=""><div><b>${p.name}</b><br>${inr(p.price)}
+    <div class="qty"><button data-dec="${id}" aria-label="Decrease">−</button><span>${cart[id]}</span><button data-inc="${id}" aria-label="Increase">+</button></div></div>
+    <button data-rm="${id}" class="x" style="position:static;font-size:1.1rem" aria-label="Remove">×</button></div>`}).join("")
+    : `<div class="empty">Your cart is empty. Add something from the shop.</div>`;
+  const t = totals();
+  $("df").style.display = ids.length ? "flex" : "none";
+  $("sub").textContent = inr(t.sub); $("ship").textContent = t.ship?inr(t.ship):"Free"; $("tot").textContent = inr(t.total);
+  $("accBtn").textContent = user ? user.split("@")[0] + " ✓" : "Login";
+}
+function openCart(o){$("drawer").classList.toggle("show",o);$("shade").classList.toggle("show",o)}
+function add(id,d){cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; renderCart()}
+
+/* ----- OTP (free, email based) ----- */
+const OTP_TTL = 5*60*1000;
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function otpMsg(t,c){const m=$("otpMsg");m.textContent=t;m.className="msg "+(c||"")}
+function openOtp(cb){afterLogin=cb||null;$("s1").style.display="block";$("s2").style.display="none";otpMsg("");$("otpModal").classList.add("show");$("email").focus()}
+async function sendOtp(){
+  const email = $("email").value.trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return otpMsg("Enter a valid email address.","err");
+  const last = +sessionStorage.getItem("vk_otp_last")||0;
+  if(Date.now()-last<30000) return otpMsg("Please wait 30 seconds before asking for another code.","err");
+  const code = String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,"0");
+  sessionStorage.setItem("vk_otp",JSON.stringify({email,h:await sha(code+email),exp:Date.now()+OTP_TTL,tries:0}));
+  sessionStorage.setItem("vk_otp_last",Date.now());
+  const E = CONFIG.EMAILJS;
+  $("sendOtp").disabled = true; otpMsg("Sending…");
+  try{
+    if(E.SERVICE_ID && E.TEMPLATE_ID && E.PUBLIC_KEY){
+      const r = await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({service_id:E.SERVICE_ID,template_id:E.TEMPLATE_ID,user_id:E.PUBLIC_KEY,template_params:{to_email:email,otp:code,store:CONFIG.STORE_NAME}})});
+      if(!r.ok) throw new Error(await r.text());
+      otpMsg("");
+    } else {
+      otpMsg("Demo mode: EmailJS is not set up, so your code is " + code,"good");
+    }
+    $("sentTo").textContent = "Code sent to " + email + ". It expires in 5 minutes.";
+    $("s1").style.display="none"; $("s2").style.display="block"; $("otp").focus();
+  }catch(e){otpMsg("Could not send the email. Check your EmailJS settings and try again.","err")}
+  $("sendOtp").disabled = false;
+}
+async function verifyOtp(){
+  const d = JSON.parse(sessionStorage.getItem("vk_otp")||"null"), v = $("otp").value.trim();
+  if(!d) return otpMsg("Request a new code first.","err");
+  if(Date.now()>d.exp){sessionStorage.removeItem("vk_otp");return otpMsg("This code has expired. Request a new one.","err")}
+  if(d.tries>=5){sessionStorage.removeItem("vk_otp");return otpMsg("Too many wrong attempts. Request a new code.","err")}
+  if(await sha(v+d.email)!==d.h){d.tries++;sessionStorage.setItem("vk_otp",JSON.stringify(d));return otpMsg("That code is not correct.","err")}
+  sessionStorage.removeItem("vk_otp");
+  user = d.email; store.set("vk_user",user); renderCart();
+  $("otpModal").classList.remove("show"); toast("Email verified");
+  if(afterLogin){const f=afterLogin;afterLogin=null;f()}
+}
+
+/* ----- Razorpay checkout ----- */
+function pay(){
+  const m = $("cartMsg"); m.textContent = "";
+  const name=$("cName").value.trim(), phone=$("cPhone").value.trim(), addr=$("cAddr").value.trim();
+  if(name.length<2) return m.textContent="Enter your full name.";
+  if(!/^[6-9]\d{9}$/.test(phone)) return m.textContent="Enter a valid 10-digit mobile number.";
+  if(addr.length<10) return m.textContent="Enter your full delivery address with pincode.";
+  if(!user) return openOtp(pay);
+  if(!CONFIG.RAZORPAY_KEY_ID) return m.textContent="Razorpay is not connected yet. Add your Key ID in the CONFIG block of index.html.";
+  const t = totals();
+  const rzp = new Razorpay({
+    key: CONFIG.RAZORPAY_KEY_ID,
+    amount: t.total*100, currency: "INR",
+    name: CONFIG.STORE_NAME, description: "Order of " + Object.values(cart).reduce((a,b)=>a+b,0) + " item(s)",
+    prefill:{name,email:user,contact:phone},
+    notes:{address:addr,items:Object.entries(cart).map(([id,q])=>PRODUCTS.find(p=>p.id==id).name+" x"+q).join(", ")},
+    theme:{color:"#2b59ff"},
+    handler:r=>{
+      cart={}; renderCart(); openCart(false);
+      $("payId").textContent = r.razorpay_payment_id; $("doneModal").classList.add("show");
+    }
+  });
+  rzp.on("payment.failed",r=>{m.textContent="Payment failed: " + (r.error&&r.error.description||"please try again.")});
+  rzp.open();
+}
+
+/* ----- events ----- */
+document.addEventListener("click",e=>{
+  const t = e.target;
+  if(t.dataset.c){cat=t.dataset.c;renderCats();renderGrid()}
+  if(t.dataset.add){add(t.dataset.add,1);toast("Added to cart")}
+  if(t.dataset.inc) add(t.dataset.inc,1);
+  if(t.dataset.dec) add(t.dataset.dec,-1);
+  if(t.dataset.rm){delete cart[t.dataset.rm];renderCart()}
+});
+$("q").addEventListener("input",renderGrid);
+$("sort").addEventListener("change",renderGrid);
+$("cartBtn").onclick=()=>openCart(true);
+$("closeCart").onclick=$("shade").onclick=()=>openCart(false);
+$("shopNow").onclick=()=>$("shop").scrollIntoView({behavior:"smooth"});
+$("accBtn").onclick=()=>{ if(user){ if(confirm("Log out of "+user+"?")){user=null;store.set("vk_user",null);renderCart()} } else openOtp() };
+$("sendOtp").onclick=sendOtp; $("verifyOtp").onclick=verifyOtp;
+$("backOtp").onclick=()=>{$("s2").style.display="none";$("s1").style.display="block";otpMsg("")};
+$("otpClose").onclick=$("otpShade").onclick=()=>$("otpModal").classList.remove("show");
+$("doneBtn").onclick=()=>$("doneModal").classList.remove("show");
+$("payBtn").onclick=pay;
+
+renderCats(); renderGrid(); renderCart();
+</script>
+</body>
+</html>
